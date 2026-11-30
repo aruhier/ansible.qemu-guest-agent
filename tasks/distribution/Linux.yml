@@ -6,7 +6,7 @@
   package:
     name: '{{ item }}'
   with_items: '{{ qemu_package }}'
-  when: ansible_system_vendor == 'QEMU'
+  when: ansible_facts.system_vendor == 'QEMU'
   notify:
     - enabled Qemu Guest Agent
     - restart Qemu Guest Agent
